@@ -46,19 +46,35 @@ class WeatherHeroDisplay extends StatelessWidget {
                 ),
               ),
 
-              // 3D Weather Illustration with Transparent Background
-              Image.asset(
-                heroAsset,
-                height: 190,
-                width: 230,
-                fit: BoxFit.contain,
-                errorBuilder: (context, error, stackTrace) {
-                  return const Icon(
-                    Icons.wb_sunny_rounded,
-                    size: 100,
-                    color: Color(0xFFE58737),
-                  );
+              // 3D Weather Illustration with Soft Feathered Alpha Mask
+              ShaderMask(
+                shaderCallback: (Rect bounds) {
+                  return const RadialGradient(
+                    center: Alignment.center,
+                    radius: 0.85,
+                    colors: [
+                      Colors.white,
+                      Colors.white,
+                      Color(0xCCFFFFFF),
+                      Colors.transparent,
+                    ],
+                    stops: [0.0, 0.65, 0.85, 1.0],
+                  ).createShader(bounds);
                 },
+                blendMode: BlendMode.dstIn,
+                child: Image.asset(
+                  heroAsset,
+                  height: 190,
+                  width: 230,
+                  fit: BoxFit.contain,
+                  errorBuilder: (context, error, stackTrace) {
+                    return const Icon(
+                      Icons.wb_sunny_rounded,
+                      size: 100,
+                      color: Color(0xFFE58737),
+                    );
+                  },
+                ),
               ),
             ],
           ),
@@ -66,7 +82,7 @@ class WeatherHeroDisplay extends StatelessWidget {
 
         const SizedBox(height: 12),
 
-        // Main Temperature Display (e.g. 29° c)
+        // Main Temperature Display (e.g. 16° c)
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -111,7 +127,7 @@ class WeatherHeroDisplay extends StatelessWidget {
 
         const SizedBox(height: 10),
 
-        // Weather Headline Subtitle (e.g. "Expect high rain today.")
+        // Weather Headline Subtitle (e.g. "Light drizzle expected today.")
         Text(
           headline,
           style: TextStyle(

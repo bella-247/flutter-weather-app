@@ -73,20 +73,35 @@ class HourlyForecastList extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // 3D Weather Icon
-          Image.asset(
-            item.imageAsset,
-            height: 38,
-            width: 38,
-            fit: BoxFit.contain,
-            errorBuilder: (context, error, stackTrace) => const Icon(
-              Icons.wb_cloudy_rounded,
-              color: Colors.white,
-              size: 32,
+          // 3D Weather Icon with Soft Feathered Mask
+          ShaderMask(
+            shaderCallback: (Rect bounds) {
+              return const RadialGradient(
+                center: Alignment.center,
+                radius: 0.85,
+                colors: [
+                  Colors.white,
+                  Colors.white,
+                  Colors.transparent,
+                ],
+                stops: [0.0, 0.75, 1.0],
+              ).createShader(bounds);
+            },
+            blendMode: BlendMode.dstIn,
+            child: Image.asset(
+              item.imageAsset,
+              height: 38,
+              width: 38,
+              fit: BoxFit.contain,
+              errorBuilder: (context, error, stackTrace) => const Icon(
+                Icons.wb_cloudy_rounded,
+                color: Colors.white,
+                size: 32,
+              ),
             ),
           ),
 
-          // Time Label (e.g. "Now", "5pm", "6pm", "7pm")
+          // Time Label (e.g. "Now", "11am", "12pm")
           Text(
             item.timeLabel,
             style: TextStyle(
@@ -96,7 +111,7 @@ class HourlyForecastList extends StatelessWidget {
             ),
           ),
 
-          // Temperature (e.g. 29°, 28°, 27°)
+          // Temperature (e.g. 16°, 15°, 14°)
           Text(
             '${item.temperature}°',
             style: const TextStyle(
