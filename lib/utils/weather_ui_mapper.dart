@@ -70,10 +70,11 @@ class WeatherUiMapper {
             : 'assets/images/weather_night_clear.png';
       case 1:
       case 2:
-      case 3:
       case 45:
       case 48:
         return 'assets/images/weather_partly_cloudy.png';
+      case 3:
+        return 'assets/images/weather_overcast.png';
       case 51:
       case 53:
       case 55:
@@ -99,7 +100,7 @@ class WeatherUiMapper {
       case 99:
         return 'assets/images/weather_thunderstorm.png';
       default:
-        return 'assets/images/weather_sun_cloud_rain.png';
+        return 'assets/images/weather_partly_cloudy.png';
     }
   }
 
